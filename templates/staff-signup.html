@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Signup - Digital Knowledge Repository</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-left">
+            <div class="logo-box">KR</div>
+            <h1>Digital Knowledge Repository</h1>
+            <p>Create your Staff account to manage academic resources.</p>
+        </div>
+
+        <div class="login-right">
+
+            <a href="{% url 'staff-page' %}" class="back-home">← Back to Login</a>
+
+            <div class="login-box">
+                <div class="student-icon">👩‍🏫</div>
+                <h2>Staff Signup</h2>
+                <p class="login-description">Create an account to get started</p>
+
+                <form id="staffSignupForm">
+
+                    <div class="input-group">
+                        <label for="signupStaffId">Staff ID</label>
+                        <input type="text" id="signupStaffId" placeholder="Enter your Staff ID">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="signupStaffEmail">Email</label>
+                        <input type="text" id="signupStaffEmail" placeholder="Enter your email">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="signupStaffPassword">Password</label>
+                        <div class="password-box">
+                            <input type="password" id="signupStaffPassword" placeholder="Create a password">
+                            <button type="button" id="showStaffSignupPassword">👁</button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="signupStaffConfirmPassword">Confirm Password</label>
+                        <div class="password-box">
+                            <input type="password" id="signupStaffConfirmPassword" placeholder="Re-enter your password">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-btn">Create Account</button>
+
+                    <p id="staffSignupMessage"></p>
+
+                </form>
+
+                <div class="login-footer">
+                    <p>Already have an account?</p>
+                    <a href="{% url 'staff-page' %}">Staff Login →</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/staff-signup.js' %}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Signup - Digital Knowledge Repository</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-left">
+            <div class="logo-box">KR</div>
+            <h1>Digital Knowledge Repository</h1>
+            <p>Create your Student account to access academic resources.</p>
+        </div>
+
+        <div class="login-right">
+
+            <a href="{% url 'student-page' %}" class="back-home">← Back to Login</a>
+
+            <div class="login-box">
+                <div class="student-icon">🎓</div>
+                <h2>Student Signup</h2>
+                <p class="login-description">Create an account to get started</p>
+
+                <form id="studentSignupForm">
+
+                    <div class="input-group">
+                        <label for="signupStudentId">Student ID</label>
+                        <input type="text" id="signupStudentId" placeholder="Enter your Student ID">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="text" id="signupEmail" placeholder="Enter your email">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="password-box">
+                            <input type="password" id="signupPassword" placeholder="Create a password">
+                            <button type="button" id="showSignupPassword">👁</button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="signupConfirmPassword">Confirm Password</label>
+                        <div class="password-box">
+                            <input type="password" id="signupConfirmPassword" placeholder="Re-enter your password">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-btn">Create Account</button>
+
+                    <p id="signupMessage"></p>
+
+                </form>
+
+                <div class="login-footer">
+                    <p>Already have an account?</p>
+                    <a href="{% url 'student-page' %}">Student Login →</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/signup.js' %}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Digital Knowledge Repository</title>
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="brand">
+            <div class="logo">KR</div>
+            <div class="brand-text">
+                <h2>Knowledge Repository</h2>
+                <span>Student Portal</span>
+            </div>
+        </div>
+
+        <div class="staff-info">
+            <span class="staff-icon">👩‍🎓</span>
+            <span id="studentName">Student</span>
+            <button id="studentLogoutBtn" class="logout-btn">Logout</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-container">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+            <div>
+                <p class="page-label">STUDENT DASHBOARD</p>
+                <h1>Welcome, <span id="welcomeStudentName">Student</span> 👋</h1>
+                <p class="welcome-text">Access your department's academic resources from one place.</p>
+            </div>
+        </section>
+
+        <!-- QUICK ACTION CARDS -->
+        <section class="quick-actions">
+            <div class="action-card">
+                <div class="action-icon search-icon">📚</div>
+                <h2>View Resources</h2>
+                <p>View lecture notes, lab manuals, question banks, and project materials.</p>
+                <button class="primary-btn" onclick="showSearchSection()">View Resources</button>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon search-icon">🔍</div>
+                <h2>Search Resources</h2>
+                <p>Search academic resources by title or subject.</p>
+                <button class="secondary-btn" onclick="showSearchSection()">Search Resources</button>
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div>
+                    <h3 id="resourceCount">4</h3>
+                    <p>Available Resources</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📄</div>
+                <div>
+                    <h3>PDF</h3>
+                    <p>Resource Format</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🎓</div>
+                <div>
+                    <h3>CSE</h3>
+                    <p>Department</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEARCH / RESOURCES SECTION -->
+        <section id="searchSection" class="content-section">
+            <div class="section-header">
+                <div class="section-icon">🔍</div>
+                <div>
+                    <p class="section-label">ACADEMIC RESOURCES</p>
+                    <h2>Browse Resources</h2>
+                    <p>Search resources by title or subject.</p>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="searchInput" placeholder="Search resources by title or subject..." onkeyup="searchResources()">
+            </div>
+
+            <p id="searchMessage" class="message"></p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Resource</th>
+                            <th>Subject</th>
+                            <th>Category</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resourceTable">
+                        <tr>
+                            <td>
+                                <strong>Data Structures Unit 1</strong><br>
+                                <small>PDF Document</small>
+                            </td>
+                            <td>Data Structures</td>
+                            <td>Lecture Notes</td>
+                            <td>
+                                <button class="view-btn">View</button>
+                                <button class="download-btn">Download</button>
+                                <button class="print-btn">Print</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Python Programming</strong><br>
+                                <small>PDF Document</small>
+                            </td>
+                            <td>Python</td>
+                            <td>Lecture Notes</td>
+                            <td>
+                                <button class="view-btn">View</button>
+                                <button class="download-btn">Download</button>
+                                <button class="print-btn">Print</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Cloud Computing Lab</strong><br>
+                                <small>PDF Document</small>
+                            </td>
+                            <td>Cloud Computing</td>
+                            <td>Lab Manual</td>
+                            <td>
+                                <button class="view-btn">View</button>
+                                <button class="download-btn">Download</button>
+                                <button class="print-btn">Print</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Big Data Question Bank</strong><br>
+                                <small>PDF Document</small>
+                            </td>
+                            <td>Big Data</td>
+                            <td>Question Bank</td>
+                            <td>
+                                <button class="view-btn">View</button>
+                                <button class="download-btn">Download</button>
+                                <button class="print-btn">Print</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JS EXTERNAL FILE LINK -->
+    <script src="{% static 'js/dashboard.js' %}"></script>
+</body>
+
+</html>

@@ -1,0 +1,338 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Knowledge Repository</title>
+
+    <!-- Home Page CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                <div class="logo-icon">KR</div>
+
+                <div>
+                    <h2>Knowledge Repository</h2>
+                    <p>Department of Computer Science</p>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+
+            <div class="login-buttons">
+
+                <a href="{% url 'student-page' %}" class="student-btn">
+                    Student Login
+                </a>
+
+                <a href="{% url 'staff-page' %}" class="staff-btn">
+                    Staff Login
+                </a>
+
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="welcome">
+                WELCOME TO OUR DEPARTMENT
+            </span>
+
+            <h1>
+                Digital Knowledge
+                <span>Repository</span>
+            </h1>
+
+            <p>
+                A centralized platform where students can access
+                academic resources and staff can upload and manage
+                department learning materials.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{% url 'student-page' %}" class="primary-btn">
+                    Student Login →
+                </a>
+
+                <a href="{% url 'staff-page' %}" class="secondary-btn">
+                    Staff Login
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-card">
+
+            <div class="card-icon">📚</div>
+
+            <h3>Knowledge at Your Fingertips</h3>
+
+            <p>
+                Access lecture notes, lab manuals, question banks,
+                project resources and other academic materials
+                from one place.
+            </p>
+
+            <div class="stats">
+
+                <div>
+                    <strong>100+</strong>
+                    <small>Resources</small>
+                </div>
+
+                <div>
+                    <strong>20+</strong>
+                    <small>Subjects</small>
+                </div>
+
+                <div>
+                    <strong>15+</strong>
+                    <small>Staff</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features">
+
+        <div class="section-heading">
+
+            <span>WHAT WE OFFER</span>
+
+            <h2>Everything You Need in One Place</h2>
+
+            <p>
+                Easy access to academic resources for students
+                and simple resource management for staff.
+            </p>
+
+        </div>
+
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <h3>Academic Resources</h3>
+                <p>
+                    Access lecture notes, study materials,
+                    question banks and lab manuals.
+                </p>
+            </div>
+
+
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Easy Search</h3>
+                <p>
+                    Quickly find the required resource using
+                    subject and category-based search.
+                </p>
+            </div>
+
+
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>PDF Resources</h3>
+                <p>
+                    View, download and print academic PDF
+                    resources whenever required.
+                </p>
+            </div>
+
+
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Staff Management</h3>
+                <p>
+                    Staff can upload, edit and delete
+                    department resources.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESOURCES -->
+    <section class="resources-section" id="resources">
+
+        <div class="section-heading">
+
+            <span>RESOURCE CATEGORIES</span>
+
+            <h2>Explore Our Resources</h2>
+
+            <p>
+                Find the learning materials you need for your
+                academic preparation.
+            </p>
+
+        </div>
+
+
+        <div class="category-container">
+
+            <div class="category-card">
+                <div class="category-icon">📚</div>
+                <h3>Lecture Notes</h3>
+                <p>Unit-wise subject notes and study materials.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">💻</div>
+                <h3>Lab Manuals</h3>
+                <p>Programming and practical laboratory materials.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">📝</div>
+                <h3>Question Banks</h3>
+                <p>Previous questions and examination materials.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🚀</div>
+                <h3>Projects</h3>
+                <p>Student project reports and documentation.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+
+        <div class="about-image">
+            <div class="about-icon">🎓</div>
+        </div>
+
+
+        <div class="about-content">
+
+            <span>ABOUT THE REPOSITORY</span>
+
+            <h2>
+                A Smarter Way to Share Knowledge
+            </h2>
+
+            <p>
+                The Digital Knowledge Repository provides a
+                centralized platform for storing and accessing
+                academic resources within the department.
+            </p>
+
+            <p>
+                Students can view, download and print resources,
+                while staff members can upload, edit and manage
+                academic materials.
+            </p>
+
+            <ul>
+                <li>✓ Centralized academic resources</li>
+                <li>✓ Easy resource access</li>
+                <li>✓ Student-friendly interface</li>
+                <li>✓ Staff resource management</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOGIN CTA -->
+    <section class="cta-section">
+
+        <h2>Ready to Access the Repository?</h2>
+
+        <p>
+            Login to explore academic resources or manage
+            department materials.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{% url 'student-page' %}" class="primary-btn">
+                Student Login
+            </a>
+
+            <a href="{% url 'staff-page' %}" class="secondary-btn">
+                Staff Login
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+                <h3>Knowledge Repository</h3>
+                <p>Department of Computer Science</p>
+            </div>
+
+            <div>
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#resources">Resources</a>
+                <a href="#about">About</a>
+            </div>
+
+            <div>
+                <h4>Contact</h4>
+                <p>📧 department@example.com</p>
+                <p>📞 +91 XXXXX XXXXX</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>
+                © 2026 Digital Knowledge Repository.
+                All Rights Reserved.
+            </p>
+        </div>
+
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>

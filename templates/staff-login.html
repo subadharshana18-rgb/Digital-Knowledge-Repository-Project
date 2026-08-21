@@ -1,0 +1,254 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Staff Login - Digital Knowledge Repository
+    </title>
+
+    <!-- Reuse login CSS -->
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+
+</head>
+
+
+<body>
+
+    <div class="login-container">
+
+
+        <!-- ================= LEFT SIDE ================= -->
+
+        <div class="login-left">
+
+            <div class="logo-box">
+                KR
+            </div>
+
+
+            <h1>
+                Digital Knowledge Repository
+            </h1>
+
+
+            <p>
+                Welcome to the Staff Portal of the Department
+                Digital Knowledge Repository.
+            </p>
+
+
+            <div class="features">
+
+                <div class="feature">
+                    📤
+                    <span>Upload Resources</span>
+                </div>
+
+
+                <div class="feature">
+                    ✏️
+                    <span>Edit Resources</span>
+                </div>
+
+
+                <div class="feature">
+                    🗑️
+                    <span>Delete Resources</span>
+                </div>
+
+
+                <div class="feature">
+                    📚
+                    <span>Manage Academic Materials</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= RIGHT SIDE ================= -->
+
+        <div class="login-right">
+
+
+            <!-- BACK TO HOME -->
+
+            <a href="{% url 'home' %}"
+               class="back-home">
+
+                ← Back to Home
+
+            </a>
+
+
+            <!-- LOGIN BOX -->
+
+            <div class="login-box">
+
+
+                <div class="student-icon">
+                    👨‍🏫
+                </div>
+
+
+                <h2>
+                    Staff Login
+                </h2>
+
+
+                <p class="login-description">
+
+                    Login to manage department resources
+
+                </p>
+
+
+                <!-- LOGIN FORM -->
+
+                <form id="staffLoginForm">
+
+
+                    <!-- STAFF ID -->
+
+                    <div class="input-group">
+
+                        <label for="staffId">
+
+                            Staff ID / Email
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="staffId"
+                            placeholder="Enter Staff ID or Email"
+                        >
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="input-group">
+
+                        <label for="staffPassword">
+
+                            Password
+
+                        </label>
+
+
+                        <div class="password-box">
+
+                            <input
+                                type="password"
+                                id="staffPassword"
+                                placeholder="Enter your password"
+                            >
+
+
+                            <button
+                                type="button"
+                                id="showStaffPassword">
+
+                                👁
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- OPTIONS -->
+
+                    <div class="login-options">
+
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                id="rememberStaff"
+                            >
+
+                            Remember me
+
+                        </label>
+
+
+                        <a href="#">
+
+                            Forgot Password?
+
+                        </a>
+
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="login-btn">
+
+                        Login
+
+                    </button>
+
+
+                    <!-- MESSAGE -->
+
+                    <p id="staffLoginMessage"></p>
+
+
+                </form>
+
+
+                <!-- SWITCH TO STUDENT -->
+
+                <div class="login-footer">
+
+                    <div class="login-footer">
+    <p>New here?</p>
+    <a href="{% url 'staff-signup-page' %}">Create Account →</a>
+</div>
+
+                    <p>
+                        Are you a student?
+                    </p>
+
+
+                    <a href="{% url 'student-page' %}">
+
+                        Student Login →
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="{% static 'js/login.js' %}"></script>
+
+</body>
+
+</html>

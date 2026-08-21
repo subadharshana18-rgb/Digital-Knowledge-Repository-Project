@@ -1,0 +1,243 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login - Digital Knowledge Repository</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/login.css' %}">
+
+</head>
+
+
+<body>
+
+<div class="login-container">
+
+
+    <!-- =========================================
+         LEFT SIDE
+    ========================================== -->
+
+    <div class="login-left">
+
+        <div class="logo-box">
+            KR
+        </div>
+
+
+        <h1>
+            Digital Knowledge Repository
+        </h1>
+
+
+        <p>
+            Welcome to the Department Digital Knowledge
+            Repository. Access your academic resources
+            in one place.
+        </p>
+
+
+        <div class="features">
+
+            <div class="feature">
+                📚
+                <span>Access Study Materials</span>
+            </div>
+
+            <div class="feature">
+                📄
+                <span>View PDF Resources</span>
+            </div>
+
+            <div class="feature">
+                🖨️
+                <span>Print Resources</span>
+            </div>
+
+            <div class="feature">
+                🔍
+                <span>Search Resources</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         RIGHT SIDE
+    ========================================== -->
+
+    <div class="login-right">
+
+        <a href="{% url 'home' %}"
+           class="back-home">
+            ← Back to Home
+        </a>
+
+
+        <div class="login-box">
+
+
+            <div class="student-icon">
+                👨‍🎓
+            </div>
+
+
+            <h2>
+                Student Login
+            </h2>
+
+
+            <p class="login-description">
+                Login to access your academic resources
+            </p>
+
+
+
+            <!-- LOGIN FORM -->
+
+            <form id="studentLoginForm">
+
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <label for="studentId">
+                        Student ID / Email
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentId"
+                        placeholder="Enter your Student ID or Email"
+                        autocomplete="username"
+                    >
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <label for="studentPassword">
+                        Password
+                    </label>
+
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="studentPassword"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                        >
+
+
+                        <button
+                            type="button"
+                            id="showStudentPassword">
+
+                            👁
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- OPTIONS -->
+
+                <div class="login-options">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="rememberStudent"
+                        >
+
+                        Remember me
+
+                    </label>
+
+
+                    <a href="#">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-btn">
+
+                    Login
+
+                </button>
+
+
+
+                <!-- MESSAGE -->
+
+                <p id="studentLoginMessage"></p>
+
+
+            </form>
+
+
+
+            <!-- SWITCH TO STAFF -->
+
+            <div class="login-footer">
+
+                <div class="login-footer">
+    <p>New here?</p>
+    <a href="{% url 'staff-signup-page' %}">Create Account →</a>
+</div>
+
+                <p>
+                    Are you a staff member?
+                </p>
+
+
+                <a href="{% url 'staff-page' %}">
+                    Staff Login →
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LOGIN JAVASCRIPT -->
+
+<script src="{% static 'js/login.js' %}"></script>
+
+</body>
+
+</html>

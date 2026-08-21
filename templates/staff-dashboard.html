@@ -1,0 +1,198 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard - Digital Knowledge Repository</title>
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="brand">
+            <div class="logo">KR</div>
+            <div class="brand-text">
+                <h2>Knowledge Repository</h2>
+                <span>Staff Portal</span>
+            </div>
+        </div>
+
+        <div class="staff-info">
+            <span class="staff-icon">👩‍🏫</span>
+            <span id="staffName">Staff</span>
+            <!-- Logout link mapped to Django url name -->
+            <a href="{% url 'staff-page' %}" id="staffLogoutBtn" class="logout-btn">Logout</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-container">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+            <div>
+                <p class="page-label">STAFF DASHBOARD</p>
+                <h1>Welcome, <span id="welcomeStaffName">Staff</span> 👋</h1>
+                <p class="welcome-text">Manage department academic resources from one place.</p>
+            </div>
+        </section>
+
+        <!-- QUICK ACTION CARDS -->
+        <section class="quick-actions">
+            <div class="action-card">
+                <div class="action-icon upload-icon">📤</div>
+                <h2>Upload PDF</h2>
+                <p>Add a new academic resource to the repository.</p>
+                <button class="primary-btn" onclick="showUpload()">Upload Resource</button>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon search-icon">🔍</div>
+                <h2>Search Resources</h2>
+                <p>Search existing academic resources.</p>
+                <button class="secondary-btn" onclick="showSearchSection()">Search Resources</button>
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div>
+                    <h3 id="totalResources">4</h3>
+                    <p>Total Resources</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📄</div>
+                <div>
+                    <h3>PDF</h3>
+                    <p>Resource Type</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div>
+                    <h3>2026</h3>
+                    <p>Academic Year</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- UPLOAD SECTION -->
+        <section id="uploadSection" class="content-section">
+            <div class="section-header">
+                <div class="section-icon">📤</div>
+                <div>
+                    <p class="section-label">ADD RESOURCE</p>
+                    <h2>Upload PDF</h2>
+                    <p>Add a new academic resource to the repository.</p>
+                </div>
+            </div>
+
+            <form id="uploadForm" class="upload-form">
+                <div class="form-group">
+                    <label for="resourceTitle">Resource Title</label>
+                    <input type="text" id="resourceTitle" placeholder="Enter resource title" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="resourceSubject">Subject</label>
+                        <input type="text" id="resourceSubject" placeholder="Enter subject" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="resourceCategory">Category</label>
+                        <select id="resourceCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="Lecture Notes">Lecture Notes</option>
+                            <option value="Lab Manual">Lab Manual</option>
+                            <option value="Question Bank">Question Bank</option>
+                            <option value="Project Material">Project Material</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="pdfFile">Select PDF</label>
+                    <input type="file" id="pdfFile" accept=".pdf" required>
+                </div>
+
+                <button type="submit" class="primary-btn upload-btn">📤 Upload PDF</button>
+                <p id="uploadMessage" class="message"></p>
+            </form>
+        </section>
+
+        <!-- SEARCH SECTION -->
+        <section id="searchSection" class="content-section">
+            <div class="section-header">
+                <div class="section-icon">🔍</div>
+                <div>
+                    <p class="section-label">FIND RESOURCE</p>
+                    <h2>Search Resources</h2>
+                    <p>Search resources by title or subject.</p>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="searchInput" placeholder="Search resources by title or subject..." onkeyup="searchResources()">
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Resource</th>
+                            <th>Subject</th>
+                            <th>Category</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resourceTable">
+                        <tr>
+                            <td>
+                                <strong>Data Structures Unit 1</strong><br>
+                                <small>PDF Document</small>
+                            </td>
+                            <td>Data Structures</td>
+                            <td>Lecture Notes</td>
+                            <td>
+                                <button class="view-btn" onclick="viewResource('Data Structures Unit 1')">View</button>
+                                <button class="edit-btn" onclick="editResource(this)">Edit</button>
+                                <button class="delete-btn" onclick="deleteResource(this)">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Python Programming</strong><br>
+                                <small>PDF Document</small>
+                            </td>
+                            <td>Python</td>
+                            <td>Lecture Notes</td>
+                            <td>
+                                <button class="view-btn" onclick="viewResource('Python Programming')">View</button>
+                                <button class="edit-btn" onclick="editResource(this)">Edit</button>
+                                <button class="delete-btn" onclick="deleteResource(this)">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JS EXTERNAL FILE LINK -->
+    <script src="{% static 'js/dashboard.js' %}"></script>
+</body>
+
+</html>
