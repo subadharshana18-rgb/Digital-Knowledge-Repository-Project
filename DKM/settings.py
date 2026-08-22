@@ -99,7 +99,7 @@ DATABASES={
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'digital_knowledge_repository',
         'USER': 'root',
-        'PASSWORD': '',
+        'PASSWORD': 'dharshana18#*',
         'HOST': 'localhost',
         'PORT': '3306',
     }

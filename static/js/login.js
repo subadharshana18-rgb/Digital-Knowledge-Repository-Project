@@ -27,18 +27,18 @@ if (staffForm) {
 
 
         // -------------------------------
-        // VALIDATION
+        // VALIDATION (empty fields only —
+        // no format check, since Staff ID
+        // or Email are both allowed)
         // -------------------------------
 
         if (email === "") {
-
-            message.textContent = "Please enter your email.";
+            message.textContent = "Please enter your Staff ID or Email.";
             message.style.color = "red";
             return;
         }
 
         if (password === "") {
-
             message.textContent = "Please enter your password.";
             message.style.color = "red";
             return;
@@ -46,79 +46,45 @@ if (staffForm) {
 
 
         // -------------------------------
-        // EMAIL VALIDATION
+        // REAL LOGIN CHECK (calls backend)
         // -------------------------------
 
-        const emailPattern =
-            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        message.textContent = "Logging in...";
+        message.style.color = "gray";
 
-        if (!emailPattern.test(email)) {
+        fetch("/api/staff-login/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
 
-            message.textContent =
-                "Please enter a valid email.";
+                    message.textContent = "Login successful!";
+                    message.style.color = "green";
 
-            message.style.color = "red";
-            return;
-        }
+                    sessionStorage.setItem("staffLoggedIn", "true");
+                    sessionStorage.setItem("staffEmail", data.staff.email);
+                    sessionStorage.setItem("staffName", data.staff.name);
 
+                    setTimeout(function () {
+                        window.location.href = "/staff-dashboard/";
+                    }, 500);
 
-        // -------------------------------
-        // STAFF CREDENTIALS
-        // -------------------------------
-
-        const correctEmail = "suba@gmail.com";
-        const correctPassword = "123456";
-
-
-        // -------------------------------
-        // LOGIN CHECK
-        // -------------------------------
-
-        if (
-            email === correctEmail &&
-            password === correctPassword
-        ) {
-
-            message.textContent =
-                "Login successful!";
-
-            message.style.color = "green";
-
-
-            sessionStorage.setItem(
-                "staffLoggedIn",
-                "true"
-            );
-
-            sessionStorage.setItem(
-                "staffEmail",
-                email
-            );
-
-            sessionStorage.setItem(
-                "staffName",
-                "Staff"
-            );
-
-
-            // Open staff dashboard
-
-            setTimeout(function () {
-
-                window.location.href =
-                    "/staff-dashboard/";
-
-            }, 500);
-
-        }
-
-        else {
-
-            message.textContent =
-                "Invalid email or password.";
-
-            message.style.color = "red";
-        }
+                } else {
+                    message.textContent = data.message || "Invalid Staff ID/email or password.";
+                    message.style.color = "red";
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                message.textContent = "Login failed. Please try again.";
+                message.style.color = "red";
+            });
 
     });
 }
@@ -210,114 +176,65 @@ if (studentForm) {
 
 
             // -------------------------------
-            // VALIDATION
+            // VALIDATION (empty fields only —
+            // no format check, since Student ID
+            // or Email are both allowed)
             // -------------------------------
 
             if (email === "") {
-
-                message.textContent =
-                    "Please enter your email.";
-
+                message.textContent = "Please enter your Student ID or Email.";
                 message.style.color = "red";
-
                 return;
             }
 
 
             if (password === "") {
-
-                message.textContent =
-                    "Please enter your password.";
-
+                message.textContent = "Please enter your password.";
                 message.style.color = "red";
-
                 return;
             }
 
 
             // -------------------------------
-            // EMAIL VALIDATION
+            // REAL LOGIN CHECK (calls backend)
             // -------------------------------
 
-            const emailPattern =
-                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            message.textContent = "Logging in...";
+            message.style.color = "gray";
 
+            fetch("/api/student-login/", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
 
-            if (!emailPattern.test(email)) {
+                        message.textContent = "Login successful!";
+                        message.style.color = "green";
 
-                message.textContent =
-                    "Please enter a valid email.";
+                        sessionStorage.setItem("studentLoggedIn", "true");
+                        sessionStorage.setItem("studentEmail", data.student.email);
+                        sessionStorage.setItem("studentName", data.student.name);
 
-                message.style.color = "red";
+                        setTimeout(function () {
+                            window.location.href = "/student-dashboard/";
+                        }, 500);
 
-                return;
-            }
-
-
-            // -------------------------------
-            // STUDENT CREDENTIALS
-            // -------------------------------
-
-            const correctStudentEmail =
-                "student@gmail.com";
-
-            const correctStudentPassword =
-                "123456";
-
-
-            // -------------------------------
-            // LOGIN CHECK
-            // -------------------------------
-
-            if (
-                email === correctStudentEmail &&
-                password === correctStudentPassword
-            ) {
-
-                message.textContent =
-                    "Login successful!";
-
-                message.style.color =
-                    "green";
-
-
-                // Save student login
-
-                sessionStorage.setItem(
-                    "studentLoggedIn",
-                    "true"
-                );
-
-                sessionStorage.setItem(
-                    "studentEmail",
-                    email
-                );
-
-                sessionStorage.setItem(
-                    "studentName",
-                    "Student"
-                );
-
-
-                // Open student dashboard
-
-                setTimeout(function () {
-
-                    window.location.href =
-                        "/student-dashboard/";
-
-                }, 500);
-
-            }
-
-            else {
-
-                message.textContent =
-                    "Invalid email or password.";
-
-                message.style.color =
-                    "red";
-            }
+                    } else {
+                        message.textContent = data.message || "Invalid Student ID/email or password.";
+                        message.style.color = "red";
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    message.textContent = "Login failed. Please try again.";
+                    message.style.color = "red";
+                });
 
         }
     );

@@ -1,14 +1,280 @@
 import json
 
-from django.http import JsonResponse, HttpResponse
-from django.views.decorators.csrf import csrf_exempt
-
-from .models import Staff, Student
-from django.shortcuts import render
 from django.http import JsonResponse
+from django.shortcuts import render
+from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 from django.core.files.storage import default_storage
-from .models import Resource
+from django.db.models import Q
+
+from .models import Staff, Student, Resource
+
+
+# ==========================================
+# WEBSITE PAGES
+# ==========================================
+
+def home(request):
+    return render(request, "index.html")
+
+
+def staff_login_page(request):
+    return render(request, "staff-login.html")
+
+
+def student_login_page(request):
+    return render(request, "student-login.html")
+
+
+def staff_dashboard(request):
+    return render(request, "staff-dashboard.html")
+
+
+def student_dashboard(request):
+    return render(request, "student-dashboard.html")
+
+
+def student_signup_page(request):
+    return render(request, "student-signup.html")
+
+
+def staff_signup_page(request):
+    return render(request, "staff-signup.html")
+
+
+# ==========================================
+# STAFF LOGIN API
+# (accepts Staff ID OR Email)
+# ==========================================
+
+@csrf_exempt
+def staff_login(request):
+
+    if request.method != "POST":
+        return JsonResponse({
+            "success": False,
+            "message": "Only POST requests are allowed."
+        }, status=405)
+
+    try:
+        data = json.loads(request.body)
+
+        identifier = data.get("email", "").strip()
+        password = data.get("password", "").strip()
+
+        if not identifier or not password:
+            return JsonResponse({
+                "success": False,
+                "message": "Staff ID/Email and password are required."
+            }, status=400)
+
+        try:
+            staff = Staff.objects.get(
+                Q(email=identifier) | Q(staff_id=identifier),
+                password=password
+            )
+
+        except Staff.DoesNotExist:
+            return JsonResponse({
+                "success": False,
+                "message": "Invalid Staff ID/email or password."
+            }, status=401)
+
+        return JsonResponse({
+            "success": True,
+            "message": "Staff login successful.",
+            "staff": {
+                "id": staff.id,
+                "staff_id": staff.staff_id,
+                "name": staff.staff_id,
+                "email": staff.email
+            }
+        })
+
+    except json.JSONDecodeError:
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid JSON data."
+        }, status=400)
+
+
+# ==========================================
+# STUDENT LOGIN API
+# (accepts Student ID OR Email)
+# ==========================================
+
+@csrf_exempt
+def student_login(request):
+
+    if request.method != "POST":
+        return JsonResponse({
+            "success": False,
+            "message": "Only POST requests are allowed."
+        }, status=405)
+
+    try:
+        data = json.loads(request.body)
+
+        identifier = data.get("email", "").strip()
+        password = data.get("password", "").strip()
+
+        if not identifier or not password:
+            return JsonResponse({
+                "success": False,
+                "message": "Student ID/Email and password are required."
+            }, status=400)
+
+        try:
+            student = Student.objects.get(
+                Q(email=identifier) | Q(student_id=identifier),
+                password=password
+            )
+
+        except Student.DoesNotExist:
+            return JsonResponse({
+                "success": False,
+                "message": "Invalid Student ID/email or password."
+            }, status=401)
+
+        return JsonResponse({
+            "success": True,
+            "message": "Student login successful.",
+            "student": {
+                "id": student.id,
+                "student_id": student.student_id,
+                "name": student.student_id,
+                "email": student.email
+            }
+        })
+
+    except json.JSONDecodeError:
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid JSON data."
+        }, status=400)
+
+
+# ==========================================
+# STUDENT SIGNUP API
+# ==========================================
+
+@csrf_exempt
+def student_signup(request):
+
+    if request.method != "POST":
+        return JsonResponse({
+            "success": False,
+            "message": "Only POST requests are allowed."
+        }, status=405)
+
+    try:
+        data = json.loads(request.body)
+
+        student_id = data.get("student_id", "").strip()
+        email = data.get("email", "").strip()
+        password = data.get("password", "").strip()
+
+        if not student_id or not email or not password:
+            return JsonResponse({
+                "success": False,
+                "message": "Student ID, email, and password are required."
+            }, status=400)
+
+        if Student.objects.filter(email=email).exists():
+            return JsonResponse({
+                "success": False,
+                "message": "An account with this email already exists."
+            }, status=409)
+
+        if Student.objects.filter(student_id=student_id).exists():
+            return JsonResponse({
+                "success": False,
+                "message": "This Student ID is already registered."
+            }, status=409)
+
+        student = Student.objects.create(
+            student_id=student_id,
+            email=email,
+            password=password
+        )
+
+        return JsonResponse({
+            "success": True,
+            "message": "Account created successfully.",
+            "student": {
+                "id": student.id,
+                "student_id": student.student_id,
+                "email": student.email
+            }
+        })
+
+    except json.JSONDecodeError:
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid JSON data."
+        }, status=400)
+
+
+# ==========================================
+# STAFF SIGNUP API
+# ==========================================
+
+@csrf_exempt
+def staff_signup(request):
+
+    if request.method != "POST":
+        return JsonResponse({
+            "success": False,
+            "message": "Only POST requests are allowed."
+        }, status=405)
+
+    try:
+        data = json.loads(request.body)
+
+        staff_id = data.get("staff_id", "").strip()
+        email = data.get("email", "").strip()
+        password = data.get("password", "").strip()
+
+        if not staff_id or not email or not password:
+            return JsonResponse({
+                "success": False,
+                "message": "Staff ID, email, and password are required."
+            }, status=400)
+
+        if Staff.objects.filter(email=email).exists():
+            return JsonResponse({
+                "success": False,
+                "message": "An account with this email already exists."
+            }, status=409)
+
+        if Staff.objects.filter(staff_id=staff_id).exists():
+            return JsonResponse({
+                "success": False,
+                "message": "This Staff ID is already registered."
+            }, status=409)
+
+        staff = Staff.objects.create(
+            staff_id=staff_id,
+            email=email,
+            password=password
+        )
+
+        return JsonResponse({
+            "success": True,
+            "message": "Account created successfully.",
+            "staff": {
+                "id": staff.id,
+                "staff_id": staff.staff_id,
+                "email": staff.email
+            }
+        })
+
+    except json.JSONDecodeError:
+        return JsonResponse({
+            "success": False,
+            "message": "Invalid JSON data."
+        }, status=400)
+
 
 # ==========================================
 # RESOURCE UPLOAD API
@@ -130,421 +396,3 @@ def edit_resource(request, resource_id):
     resource.save()
 
     return JsonResponse({"success": True, "message": "Resource updated."})
-
-
-# ==========================================
-# HOME PAGE
-# ==========================================
-
-# ==========================================
-# HOME PAGE
-# ==========================================
-
-def home(request):
-    return render(request, "index.html")
-
-
-# ==========================================
-# STAFF LOGIN API
-# ==========================================
-
-@csrf_exempt
-def staff_login(request):
-
-    if request.method != "POST":
-        return JsonResponse({
-            "success": False,
-            "message": "Only POST requests are allowed."
-        }, status=405)
-
-    try:
-        data = json.loads(request.body)
-
-        email = data.get("email", "").strip()
-        password = data.get("password", "").strip()
-
-        if not email or not password:
-            return JsonResponse({
-                "success": False,
-                "message": "Email and password are required."
-            }, status=400)
-
-        try:
-            staff = Staff.objects.get(
-                email=email,
-                password=password
-            )
-
-        except Staff.DoesNotExist:
-            return JsonResponse({
-                "success": False,
-                "message": "Invalid email or password."
-            }, status=401)
-
-        return JsonResponse({
-            "success": True,
-            "message": "Staff login successful.",
-            "staff": {
-                "id": staff.id,
-                "staff_id": staff.staff_id,
-                "name": staff.staff_id,
-                "email": staff.email
-            }
-        })
-
-    except json.JSONDecodeError:
-        return JsonResponse({
-            "success": False,
-            "message": "Invalid JSON data."
-        }, status=400)
-
-
-# ==========================================
-# STUDENT LOGIN API
-# ==========================================
-
-@csrf_exempt
-def student_login(request):
-
-    if request.method != "POST":
-        return JsonResponse({
-            "success": False,
-            "message": "Only POST requests are allowed."
-        }, status=405)
-
-    try:
-        data = json.loads(request.body)
-
-        email = data.get("email", "").strip()
-        password = data.get("password", "").strip()
-
-        if not email or not password:
-            return JsonResponse({
-                "success": False,
-                "message": "Email and password are required."
-            }, status=400)
-
-        try:
-            student = Student.objects.get(
-                email=email,
-                password=password
-            )
-
-        except Student.DoesNotExist:
-            return JsonResponse({
-                "success": False,
-                "message": "Invalid email or password."
-            }, status=401)
-
-        return JsonResponse({
-            "success": True,
-            "message": "Student login successful.",
-            "student": {
-                "id": student.id,
-                "student_id": student.student_id,
-                "name": student.student_id,
-                "email": student.email
-            }
-        })
-
-    except json.JSONDecodeError:
-        return JsonResponse({
-            "success": False,
-            "message": "Invalid JSON data."
-        }, status=400)
-
-        # ==========================================
-# WEBSITE PAGES
-# ==========================================
-
-def home(request):
-    return render(request, "index.html")
-
-
-def staff_login_page(request):
-    return render(request, "staff-login.html")
-
-
-def student_login_page(request):
-    return render(request, "student-login.html")
-
-
-def staff_dashboard(request):
-    return render(request, "staff-dashboard.html")
-
-
-def student_dashboard(request):
-    return render(request, "student-dashboard.html")
-
-# ==========================================
-# STUDENT SIGNUP PAGE
-# ==========================================
-
-def student_signup_page(request):
-    return render(request, "student-signup.html")
-
-
-# ==========================================
-# STUDENT SIGNUP API
-# ==========================================
-
-@csrf_exempt
-def student_signup(request):
-
-    if request.method != "POST":
-        return JsonResponse({
-            "success": False,
-            "message": "Only POST requests are allowed."
-        }, status=405)
-
-    try:
-        data = json.loads(request.body)
-
-        student_id = data.get("student_id", "").strip()
-        email = data.get("email", "").strip()
-        password = data.get("password", "").strip()
-
-        if not student_id or not email or not password:
-            return JsonResponse({
-                "success": False,
-                "message": "Student ID, email, and password are required."
-            }, status=400)
-
-        if Student.objects.filter(email=email).exists():
-            return JsonResponse({
-                "success": False,
-                "message": "An account with this email already exists."
-            }, status=409)
-
-        if Student.objects.filter(student_id=student_id).exists():
-            return JsonResponse({
-                "success": False,
-                "message": "This Student ID is already registered."
-            }, status=409)
-
-        student = Student.objects.create(
-            student_id=student_id,
-            email=email,
-            password=password
-        )
-
-        return JsonResponse({
-            "success": True,
-            "message": "Account created successfully.",
-            "student": {
-                "id": student.id,
-                "student_id": student.student_id,
-                "email": student.email
-            }
-        })
-
-    except json.JSONDecodeError:
-        return JsonResponse({
-            "success": False,
-            "message": "Invalid JSON data."
-        }, status=400)
-
-    # ==========================================
-# STAFF SIGNUP PAGE
-# ==========================================
-
-def staff_signup_page(request):
-    return render(request, "staff-signup.html")
-
-
-# ==========================================
-# STAFF SIGNUP API
-# ==========================================
-
-@csrf_exempt
-def staff_signup(request):
-
-    if request.method != "POST":
-        return JsonResponse({
-            "success": False,
-            "message": "Only POST requests are allowed."
-        }, status=405)
-
-    try:
-        data = json.loads(request.body)
-
-        staff_id = data.get("staff_id", "").strip()
-        email = data.get("email", "").strip()
-        password = data.get("password", "").strip()
-
-        if not staff_id or not email or not password:
-            return JsonResponse({
-                "success": False,
-                "message": "Staff ID, email, and password are required."
-            }, status=400)
-
-        if Staff.objects.filter(email=email).exists():
-            return JsonResponse({
-                "success": False,
-                "message": "An account with this email already exists."
-            }, status=409)
-
-        if Staff.objects.filter(staff_id=staff_id).exists():
-            return JsonResponse({
-                "success": False,
-                "message": "This Staff ID is already registered."
-            }, status=409)
-
-        staff = Staff.objects.create(
-            staff_id=staff_id,
-            email=email,
-            password=password
-        )
-
-        return JsonResponse({
-            "success": True,
-            "message": "Account created successfully.",
-            "staff": {
-                "id": staff.id,
-                "staff_id": staff.staff_id,
-                "email": staff.email
-            }
-        })
-
-    except json.JSONDecodeError:
-        return JsonResponse({
-            "success": False,
-            "message": "Invalid JSON data."
-        }, status=400)
-
-    # ==========================================
-# STAFF SIGNUP PAGE
-# ==========================================
-
-def staff_signup_page(request):
-    return render(request, "staff-signup.html")
-
-
-# ==========================================
-# STAFF SIGNUP API
-# ==========================================
-
-@csrf_exempt
-def staff_signup(request):
-
-    if request.method != "POST":
-        return JsonResponse({
-            "success": False,
-            "message": "Only POST requests are allowed."
-        }, status=405)
-
-    try:
-        data = json.loads(request.body)
-
-        staff_id = data.get("staff_id", "").strip()
-        email = data.get("email", "").strip()
-        password = data.get("password", "").strip()
-
-        if not staff_id or not email or not password:
-            return JsonResponse({
-                "success": False,
-                "message": "Staff ID, email, and password are required."
-            }, status=400)
-
-        if Staff.objects.filter(email=email).exists():
-            return JsonResponse({
-                "success": False,
-                "message": "An account with this email already exists."
-            }, status=409)
-
-        if Staff.objects.filter(staff_id=staff_id).exists():
-            return JsonResponse({
-                "success": False,
-                "message": "This Staff ID is already registered."
-            }, status=409)
-
-        staff = Staff.objects.create(
-            staff_id=staff_id,
-            email=email,
-            password=password
-        )
-
-        return JsonResponse({
-            "success": True,
-            "message": "Account created successfully.",
-            "staff": {
-                "id": staff.id,
-                "staff_id": staff.staff_id,
-                "email": staff.email
-            }
-        })
-
-    except json.JSONDecodeError:
-        return JsonResponse({
-            "success": False,
-            "message": "Invalid JSON data."
-        }, status=400)
-
-
-    # ==========================================
-# STAFF SIGNUP PAGE
-# ==========================================
-
-def staff_signup_page(request):
-    return render(request, "staff-signup.html")
-
-
-# ==========================================
-# STAFF SIGNUP API
-# ==========================================
-
-@csrf_exempt
-def staff_signup(request):
-
-    if request.method != "POST":
-        return JsonResponse({
-            "success": False,
-            "message": "Only POST requests are allowed."
-        }, status=405)
-
-    try:
-        data = json.loads(request.body)
-
-        staff_id = data.get("staff_id", "").strip()
-        email = data.get("email", "").strip()
-        password = data.get("password", "").strip()
-
-        if not staff_id or not email or not password:
-            return JsonResponse({
-                "success": False,
-                "message": "Staff ID, email, and password are required."
-            }, status=400)
-
-        if Staff.objects.filter(email=email).exists():
-            return JsonResponse({
-                "success": False,
-                "message": "An account with this email already exists."
-            }, status=409)
-
-        if Staff.objects.filter(staff_id=staff_id).exists():
-            return JsonResponse({
-                "success": False,
-                "message": "This Staff ID is already registered."
-            }, status=409)
-
-        staff = Staff.objects.create(
-            staff_id=staff_id,
-            email=email,
-            password=password
-        )
-
-        return JsonResponse({
-            "success": True,
-            "message": "Account created successfully.",
-            "staff": {
-                "id": staff.id,
-                "staff_id": staff.staff_id,
-                "email": staff.email
-            }
-        })
-
-    except json.JSONDecodeError:
-        return JsonResponse({
-            "success": False,
-            "message": "Invalid JSON data."
-        }, status=400)
